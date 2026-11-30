@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from quakedock.core import gamedata, interactive, steamcmd, windows_console
-from quakedock.core.events import Cancelled, Observer, observe
+from quakedock.core.events import Canceled, Observer, observe
 
 
 class ConsoleTransportTests(unittest.TestCase):
@@ -98,9 +98,9 @@ class ConsoleTransportTests(unittest.TestCase):
 
         with (
             patch.object(windows_console.os, "kill", side_effect=terminate) as kill,
-            self.assertRaises(Cancelled),
+            self.assertRaises(Canceled),
         ):
-            self.run_console(checkpoint=Mock(side_effect=[None, Cancelled()]))
+            self.run_console(checkpoint=Mock(side_effect=[None, Canceled()]))
         kill.assert_called_once_with(12345, windows_console.signal.SIGTERM)
         self.terminal.cancel_io.assert_called_once()
 
@@ -216,9 +216,9 @@ class NativeConsoleTests(unittest.TestCase):
 
         def checkpoint():
             if time.monotonic() - started > 0.5:
-                raise Cancelled()
+                raise Canceled()
 
-        with tempfile.TemporaryDirectory() as cwd, self.assertRaises(Cancelled):
+        with tempfile.TemporaryDirectory() as cwd, self.assertRaises(Canceled):
             interactive.run_process(
                 [sys.executable, "-c", "import time; time.sleep(60)"],
                 cwd,

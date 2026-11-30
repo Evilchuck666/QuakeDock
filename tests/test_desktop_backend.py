@@ -19,7 +19,7 @@ from quakedock.gui.library import (
     read_player,
 )
 from quakedock.core import console, interactive, steamcmd
-from quakedock.core.events import Cancelled, Observer, observe
+from quakedock.core.events import Canceled, Observer, observe
 
 
 class DesktopConfigTests(unittest.TestCase):
@@ -232,9 +232,9 @@ class DesktopProcessTests(unittest.TestCase):
 
         def checkpoint():
             if time.monotonic() - started > 0.2:
-                raise Cancelled()
+                raise Canceled()
 
-        with tempfile.TemporaryDirectory() as temporary, self.assertRaises(Cancelled):
+        with tempfile.TemporaryDirectory() as temporary, self.assertRaises(Canceled):
             interactive.run_process(
                 [sys.executable, "-c", "import time; time.sleep(60)"],
                 temporary,
@@ -267,19 +267,19 @@ class DesktopProcessTests(unittest.TestCase):
         self.assertEqual(lines, ["first", "last"])
         self.assertEqual(progress[-1], (8, 20, "Download"))
 
-    def test_observer_is_thread_local_and_cancelled_downloads_raise(self):
+    def test_observer_is_thread_local_and_canceled_downloads_raise(self):
         from quakedock.core.events import current
 
         child_values = []
 
         def stop():
-            raise Cancelled()
+            raise Canceled()
 
         with observe(Observer(lambda *args: None, stop)):
             thread = threading.Thread(target=lambda: child_values.append(current.get()))
             thread.start()
             thread.join()
-            with self.assertRaises(Cancelled):
+            with self.assertRaises(Canceled):
                 console.byte_bar(total=10)
         self.assertEqual(child_values, [None])
         self.assertIsNone(current.get())

@@ -1,5 +1,5 @@
 {
-  // Workspace-wide editor behaviour lives here. The project toolchain (Python,
+  // Workspace-wide editor behavior lives here. The project toolchain (Python,
   // tests, debugging, tasks, extensions) lives in .vscode/. Keep each key in one
   // place only: never add "launch", "tasks" or "extensions" to this file.
   "folders": [
@@ -16,7 +16,7 @@
     "files.trimFinalNewlines": true,
     "files.trimTrailingWhitespace": true,
 
-    // Search already honours .gitignore; these only reduce explorer noise and
+    // Search already honors .gitignore; these only reduce explorer noise and
     // keep the watcher off large generated trees (.venv holds Qt/PySide6).
     "files.exclude": {
       "**/__pycache__": true,

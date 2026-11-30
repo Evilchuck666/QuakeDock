@@ -297,7 +297,7 @@ class DesktopQtTests(unittest.TestCase):
             self.pump_until(lambda: not window.auth.isHidden())
             window.close()
             self.pump_until(lambda: window.worker is None)
-        self.assertEqual(window.outcome, "cancelled")
+        self.assertEqual(window.outcome, "canceled")
         self.assertFalse(window.isVisible())
 
     def test_overlapping_destinations_are_rejected_before_installation(self):

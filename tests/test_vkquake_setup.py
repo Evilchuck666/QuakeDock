@@ -75,7 +75,7 @@ class WizardTestCase(unittest.TestCase):
 
 
 class WizardSettingsTests(WizardTestCase):
-    """Verify player settings, installed paths and saving or cancelling edits."""
+    """Verify player settings, installed paths and saving or canceling edits."""
 
     def test_player_settings_update_template_and_record_success(self):
         """Save entered settings and mark setup complete."""
@@ -305,7 +305,7 @@ class WizardRecoveryTests(WizardTestCase):
         self.assertEqual(list(self.config.parent.glob(".wizard-download-*")), [])
 
     def test_cancel_reset_does_not_download(self):
-        """Cancelling the reset question leaves the surviving files untouched."""
+        """Canceling the reset question leaves the surviving files untouched."""
         (self.config.parent / "game.cfg").unlink()
         before = self.config.read_bytes()
         self.assertEqual(self.run_wizard([KeyboardInterrupt()], "--auto"), 1)
@@ -535,7 +535,7 @@ class LauncherTests(unittest.TestCase):
         self.assertFalse((self.root / "wizard-runs").exists())
         self.assertFalse((self.root / "engine.json").exists())
 
-    def test_cancelled_recovery_stops_launch(self):
+    def test_canceled_recovery_stops_launch(self):
         """EOF at the reset question aborts startup without downloading."""
         self.marker.touch()
         (self.configs / "game.cfg").unlink()

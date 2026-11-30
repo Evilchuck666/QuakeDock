@@ -563,7 +563,7 @@ class MainWindow(QMainWindow):
         if self.worker:
             self.worker.cancel()
             self.cancel_button.setEnabled(False)
-            self.cancel_button.setText("Cancelling…")
+            self.cancel_button.setText("Canceling…")
             self.activity.setText("Finishing the current operation…")
             self.auth.hide()
             self.secret.clear()
@@ -592,8 +592,8 @@ class MainWindow(QMainWindow):
         else:
             self.progress.setValue(0)
             self.activity.setText(
-                "Installation cancelled"
-                if self.outcome == "cancelled"
+                "Installation canceled"
+                if self.outcome == "canceled"
                 else "Unable to complete installation"
             )
             self.progress_text.setText("You can try again.")

@@ -8,7 +8,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 
 
-class Cancelled(Exception):
+class Canceled(Exception):
     """The user requested cancellation at a safe checkpoint."""
 
 

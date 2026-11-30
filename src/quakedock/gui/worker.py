@@ -13,7 +13,7 @@ from PySide6.QtCore import QThread, Signal
 
 from quakedock.core import ezquake, gamedata, interactive, steamcmd, vkquake
 from quakedock.core.config import STEAMCMD_DIR, parse_install_dir
-from quakedock.core.events import Cancelled, Observer, observe
+from quakedock.core.events import Canceled, Observer, observe
 
 from .library import ASSETS, configure, create_shortcut
 
@@ -43,7 +43,7 @@ class InstallWorker(QThread):
     log = Signal(str)
     challenge = Signal(str)
     status = Signal(str)
-    completed = Signal(str)  # success, cancelled, error
+    completed = Signal(str)  # success, canceled, error
     failed = Signal(str)
 
     def __init__(self, edition, root, username, player, parent=None):
@@ -54,15 +54,15 @@ class InstallWorker(QThread):
             username,
             player,
         )
-        self.cancelled = threading.Event()
+        self.canceled = threading.Event()
         self.answers = queue.Queue()
 
     def checkpoint(self):
-        if self.cancelled.is_set():
-            raise Cancelled()
+        if self.canceled.is_set():
+            raise Canceled()
 
     def cancel(self):
-        self.cancelled.set()
+        self.canceled.set()
 
     def answer(self, value):
         self.answers.put(value)
@@ -165,8 +165,8 @@ class InstallWorker(QThread):
                 redirect_stderr(stream),
             ):
                 self.install()
-        except Cancelled:
-            outcome = "cancelled"
+        except Canceled:
+            outcome = "canceled"
         except (Exception, SystemExit) as error:  # noqa: BLE001 - contain all backend failures at the thread boundary.
             outcome = "error"
             self.failed.emit(str(error) or type(error).__name__)

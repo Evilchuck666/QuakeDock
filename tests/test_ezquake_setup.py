@@ -215,7 +215,7 @@ class WizardTests(unittest.TestCase):
         self.assertEqual(self.player.read_text(), text)
 
     def test_cancellation_at_any_player_prompt_preserves_config(self):
-        """Do not save partial player settings or complete a cancelled setup."""
+        """Do not save partial player settings or complete a canceled setup."""
         before = self.player.read_bytes()
         answers = ["Ranger", "Rng", "Red"]
         for index in range(4):

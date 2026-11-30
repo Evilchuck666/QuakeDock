@@ -347,7 +347,7 @@ def setup_main(argv=None):
 
     except (EOFError, KeyboardInterrupt):
         print(
-            "\nSetup cancelled; player settings were not saved. "
+            "\nSetup canceled; player settings were not saved. "
             "Any configuration files already recovered remain in place.",
             file=sys.stderr,
         )
