@@ -1,6 +1,6 @@
 # 🎮 QuakeDock
 
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20GNU%2FLinux%20%7C%20macOS-blue)
+![Platform](https://img.shields.io/badge/platform-GNU%2FLinux%20%7C%20Windows%20%7C%20macOS-blue)
 ![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)
 ![PySide6](https://img.shields.io/badge/PySide6-%3E%3D6.8-blue)
 ![Requires](https://img.shields.io/badge/requires-Quake%20on%20Steam-blue)
@@ -8,11 +8,11 @@
 [![Latest release](https://img.shields.io/github/v/release/Evilchuck666/QuakeDock?label=download&sort=semver)](https://github.com/Evilchuck666/QuakeDock/releases/latest)
 [![Build and tests](https://github.com/Evilchuck666/QuakeDock/actions/workflows/release.yaml/badge.svg?branch=main)](https://github.com/Evilchuck666/QuakeDock/actions/workflows/release.yaml)
 
-**Back to Quake, with less setup.**
+**Back to the beginning.**
 
 QuakeDock is a desktop installer and launcher for Quake. It brings the campaign
 and multiplayer into one window, helping you download the game, set up an engine,
-and start playing on Windows, Linux, or macOS.
+and start playing on GNU/Linux, Windows or macOS.
 
 🌐 **Website:** https://evilchuck666.github.io/QuakeDock/
 
@@ -61,7 +61,7 @@ You can adjust your player settings and launch the game from the same window.
 | macOS Intel | [Download](https://github.com/Evilchuck666/QuakeDock/releases/latest/download/QuakeDock-macos-x64.zip) |
 | macOS Apple Silicon | [Download](https://github.com/Evilchuck666/QuakeDock/releases/latest/download/QuakeDock-macos-arm64.zip) |
 
-[Release notes](https://github.com/Evilchuck666/QuakeDock/releases/latest)
+[Release notes](https://github.com/Evilchuck666/QuakeDock/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/QuakeDock/releases/latest/download/SHA256SUMS.txt)
 
 The packages are not signed, so macOS Gatekeeper and Windows SmartScreen warn
 the first time you open them.
@@ -103,7 +103,7 @@ quakedock
 
 - A **Steam account that owns Quake**.
 - An **Internet connection** for installation and enough disk space for the game.
-- A compatible **Windows, Linux, or macOS** system. Platform requirements are
+- A compatible **GNU/Linux, Windows or macOS** system. Platform requirements are
   explained in the [technical guide](TECHNICAL_GUIDE.md); the AUR package
   installs the ones for Arch Linux.
 
