@@ -10,7 +10,7 @@ player settings, Steam authentication, and installation progress.
 
 The distribution package contains **Python, Qt6, TLS certificates, icons, and
 configuration files in a single executable**. Users do not need to install
-Python, pip, or Qt. Extract the package and open `QuakeDock` (Linux/macOS) or
+Python, pip, or Qt. Extract the package and open `QuakeDock` (GNU/Linux and macOS) or
 `QuakeDock.exe` (Windows). No accompanying `_internal` directory is needed.
 
 ### Download for Windows
@@ -44,7 +44,7 @@ The GUI and its installation logic are written in Python;
 PyInstaller bundles the interpreter into the application using `onefile` mode.
 At startup, it extracts libraries and resources to a temporary folder, which it
 removes on normal shutdown. This adds startup time and requires temporary space;
-on Linux, that location must allow the extracted libraries to execute.
+on GNU/Linux, that location must allow the extracted libraries to execute.
 This is a self-extracting executable, not an AppImage or a universal static binary.
 Each operating system and architecture needs its own build. See the
 [PyInstaller documentation](https://pyinstaller.org/en/stable/operating-mode.html).
@@ -53,7 +53,7 @@ The application installs and launches the engines directly, without requiring an
 external interpreter to play from the GUI. Initial settings and icons are copied
 from the bundled resources to the installation folder. The GUI is the installer's
 only interface. Once installation is complete, it creates an engine shortcut that
-works without Python: in the Linux application menu, on the Windows desktop, or
+works without Python: in the GNU/Linux application menu, on the Windows desktop, or
 in `~/Applications` on macOS. The shortcut is updated when reinstalling.
 Existing configuration files are preserved, except for the player fields edited
 in the window.
@@ -69,7 +69,7 @@ additional Python installation or components are required.
 
 The GUI keeps SteamCMD between installations and reuses it for both editions,
 checking for updates before using it. SteamCMD is installed in
-`~/.local/share/steamcmd` on Linux (or under `XDG_DATA_HOME` if set),
+`~/.local/share/steamcmd` on GNU/Linux (or under `XDG_DATA_HOME` if set),
 `%LOCALAPPDATA%/steamcmd` on Windows, and
 `~/Library/Application Support/steamcmd` on macOS. When installation finishes,
 cleanup removes temporary game downloads and keeps SteamCMD.
@@ -108,7 +108,7 @@ uv run --locked quakedock --smoke-test
 uv run --locked python -m PyInstaller --noconfirm scripts/QuakeDock.spec
 ```
 
-On headless Linux, set `QT_QPA_PLATFORM=offscreen` for tests and the smoke test.
+On headless GNU/Linux, set `QT_QPA_PLATFORM=offscreen` for tests and the smoke test.
 The native desktop libraries described below are still required; `uv` manages
 Python dependencies only.
 
@@ -168,7 +168,7 @@ environment used for the build. The `.spec` checks their imports and stops the
 build if any are missing or cannot be loaded. This Python installation is only
 needed for building; the resulting package includes the interpreter and the GUI.
 
-The output is **`dist/QuakeDock`** on Linux/macOS or **`dist/QuakeDock.exe`**
+The output is **`dist/QuakeDock`** on GNU/Linux and macOS or **`dist/QuakeDock.exe`**
 on Windows. The `.spec` already defines `onefile` mode; use the same build command
 without adding `--onefile`. The build includes Qt plugins through PyInstaller's
 hooks.
@@ -182,16 +182,16 @@ If you previously built the directory format, PyInstaller replaces
 `dist/QuakeDock/` with the executable when rebuilding with `--noconfirm`.
 Previously downloaded packages retain their original format.
 
-On Linux, the executable uses the desktop's `libxkbcommon` and
+On GNU/Linux, the executable uses the desktop's `libxkbcommon` and
 `libxkbcommon-x11` together. Bundling only one can crash on newer distributions
 such as Artix when Qt releases its X11 keyboard state. Both must be installed
 on the host (Artix/Arch packages: `libxkbcommon` and `libxkbcommon-x11`). CI also
 checks standalone startup and shutdown through X11 under Xvfb.
 
-Standalone does not mean independent of the operating system: Linux needs
+Standalone does not mean independent of the operating system: GNU/Linux needs
 Qt-compatible desktop/graphics libraries, SteamCMD's 32-bit dependencies, and
 the dependencies required by AppImages (the AUR package installs them all);
-macOS on Apple Silicon requires Rosetta for SteamCMD. Build on the oldest Linux
+macOS on Apple Silicon requires Rosetta for SteamCMD. Build on the oldest GNU/Linux
 distribution you want to support; compatibility with an older glibc is not
 guaranteed.
 Packages for public distribution must include their dependencies' notices and
@@ -215,7 +215,7 @@ builds once the release exists. Its checksums are `SKIP` in the repository;
 ### Releases
 
 The **Build Qt6 desktop** workflow builds, verifies, and archives the applications
-for Linux x64, Windows x64, macOS Intel, and Apple Silicon. The artifacts are
+for GNU/Linux x64, Windows x64, macOS Intel, and Apple Silicon. The artifacts are
 unsigned packages. Every run that touches the application or its packaging also
 builds the Python package: it checks it with `twine`, checks that the wheel
 carries the assets, checks that `arch/PKGBUILD` has the package version, and
@@ -253,7 +253,7 @@ python run.py --smoke-test
 The tests import the `quakedock` package from `src/`: `uv run` installs it, while
 a plain virtual environment needs `src` on `PYTHONPATH` (in PowerShell,
 `$env:PYTHONPATH = 'src'`), as CI does. `run.py` finds it on its own.
-On headless Linux, prefix the commands with `QT_QPA_PLATFORM=offscreen`. To save
+On headless GNU/Linux, prefix the commands with `QT_QPA_PLATFORM=offscreen`. To save
 a window preview: `python run.py --smoke-test --screenshot preview.png`.
 Also check the compiled package:
 
