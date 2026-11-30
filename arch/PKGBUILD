@@ -5,7 +5,7 @@
 # this file to the AUR with pkgrel=1 and fills in the checksums with updpkgsums.
 pkgname=quakedock-bin
 _pkgname=QuakeDock
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Desktop installer and launcher for Quake (vkQuake campaign, ezQuake + nQuake multiplayer)"
 arch=('x86_64')
