@@ -30,7 +30,8 @@ class Page(HTMLParser):
 
 def main():
     page = Page()
-    page.feed((SITE / "index.html").read_text())
+    html = (SITE / "index.html").read_text()
+    page.feed(html)
     for link in page.links:
         url = urlsplit(link)
         if url.scheme or url.netloc:
@@ -56,6 +57,11 @@ def main():
         assert path in page.images, f"Missing screenshot: {capture}"
         assert (SITE / path).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
     assert (SITE / ".nojekyll").is_file()
+    # The one-line installers are served from the site, and the page shows their commands.
+    for script in ("install.sh", "install.ps1"):
+        assert (SITE / script).is_file() and (SITE / script).stat().st_size, f"Missing {script}"
+        url = f"https://evilchuck666.github.io/QuakeDock/{script}"
+        assert url in html, f"The page does not show the {script} command"
     print(f"Site OK: {len(page.links)} links, {len(page.images)} images, 4 binary downloads.")
 
 

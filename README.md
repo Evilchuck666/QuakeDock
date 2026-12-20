@@ -54,6 +54,42 @@ You can adjust your player settings and launch the game from the same window.
 
 ## 📥 Download
 
+### ⚡ Quick install
+
+One command installs the latest QuakeDock and adds it to your application menu.
+
+**GNU/Linux and macOS**, in a terminal:
+
+```bash
+curl -fsSL https://evilchuck666.github.io/QuakeDock/install.sh | sh
+# or: wget -qO- https://evilchuck666.github.io/QuakeDock/install.sh | sh
+```
+
+**Windows**, in PowerShell:
+
+```powershell
+irm https://evilchuck666.github.io/QuakeDock/install.ps1 | iex
+```
+
+What the scripts install:
+
+- **Arch Linux and derivatives:** the `quakedock-bin` AUR package, with your
+  AUR helper (paru, yay, pikaur or trizen) or with `makepkg`.
+- **Other GNU/Linux distributions:** the PyPI package with
+  [uv](https://docs.astral.sh/uv/), which also provides Python 3.13, plus a
+  menu entry. If a system library that QuakeDock needs is missing, the script
+  tells you how to install it.
+- **macOS:** `QuakeDock.app` in your `Applications` folder, for Intel or Apple
+  Silicon.
+- **Windows:** `QuakeDock.exe` in `%LOCALAPPDATA%\Programs\QuakeDock`, with
+  shortcuts in the Start menu and on the desktop.
+
+Run the command again to update. You can read
+[install.sh](site/install.sh) and [install.ps1](site/install.ps1) before
+running them.
+
+### 📦 Manual download
+
 | Platform | Latest stable release |
 | --- | --- |
 | GNU/Linux x64 | [Download](https://github.com/Evilchuck666/QuakeDock/releases/latest/download/QuakeDock-linux-x64.tar.gz) |
@@ -88,11 +124,14 @@ quakedock
 
 ## 🚀 Getting started
 
-1. Download the package for your system from the
+1. Install QuakeDock with the [quick install](#-quick-install) command,
+   download the package for your system from the
    [latest release](https://github.com/Evilchuck666/QuakeDock/releases/latest),
    or install it from the AUR or PyPI (see above).
-2. Extract the package and open **QuakeDock** (`QuakeDock.exe` on Windows),
-   or run `quakedock` if you installed it from the AUR or PyPI.
+2. Open **QuakeDock** from your application menu, Launchpad or Start menu if
+   you used the install script. Otherwise, extract the package and open
+   **QuakeDock** (`QuakeDock.exe` on Windows), or run `quakedock` if you
+   installed it from the AUR or PyPI.
 3. Choose **Campaign** or **Multiplayer**, select a folder, and enter your Steam
    username and player name.
 4. Start the installation and follow any Steam authentication prompts.

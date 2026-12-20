@@ -8,3 +8,4 @@
 
 .mark img{width:85%;height:auto;position:relative;z-index:1}.capture-grid figure:first-child{grid-column:auto}.capture-note{color:var(--muted);font-size:.8rem;margin-top:1.2rem}
 .install{display:grid;gap:1.5rem;align-self:start;min-width:0}.install h3{margin-top:0}.install p{margin:0 0 .8rem}
+.start>div{min-width:0}.quick-install h3,.manual-title{margin:2.4rem 0 .4rem}.start .install-label{font:600 .72rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:1.2rem 0 .5rem}.quick-install pre{padding:1rem 1.2rem;font-size:.8rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.start .install-note{font-size:.88rem;margin:1rem 0 0}.install-note code{font-size:.85em;color:var(--ink)}.manual-title+.downloads{margin-top:1rem}

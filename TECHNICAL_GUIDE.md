@@ -28,11 +28,19 @@ You do not need to install Python, pip, or PySide6, or run any commands.
 
 ### Other channels
 
+- **Install scripts:** `site/install.sh` (GNU/Linux and macOS) and
+  `site/install.ps1` (Windows), served by the project page (see
+  [Quick install](README.md#-quick-install)), install the AUR package on
+  Arch Linux and derivatives, the PyPI package with uv on other
+  distributions, and the release executable on macOS (as
+  `~/Applications/QuakeDock.app`) and Windows (in
+  `%LOCALAPPDATA%\Programs\QuakeDock`, with Start menu and desktop shortcuts).
 - **AUR:** [`quakedock-bin`](https://aur.archlinux.org/packages/quakedock-bin)
   installs the GNU/Linux x64 executable of each release as `/usr/bin/quakedock`,
   with a desktop entry, the icon and the system libraries it needs: Qt's X11 and
-  Wayland libraries, SteamCMD's 32-bit runtime (`lib32-gcc-libs`, from the
-  multilib repository) and `fuse2` for the vkQuake and ezQuake AppImages.
+  Wayland libraries, SteamCMD's 32-bit runtime (`lib32-gcc-libs`, in the core
+  repository of Arch Linux; some derivatives keep it in a multilib repository
+  that must be enabled) and `fuse2` for the vkQuake and ezQuake AppImages.
   It repackages the tested release executable instead of building from source.
 - **PyPI:** [`quakedock`](https://pypi.org/project/quakedock/) is a regular
   Python package (Python 3.10 or newer) that runs on the installed PySide6. Its
